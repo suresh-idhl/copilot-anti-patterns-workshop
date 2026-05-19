@@ -1,0 +1,66 @@
+<div id="CartDrawer" class="cart-drawer">
+  <div class="cart-drawer__header">
+    <h2>Your cart</h2>
+    <button type="button" id="CartDrawerClose">X</button>
+  </div>
+
+  <div class="cart-drawer__items">
+    {% for item in cart.items %}
+      <div class="cart-drawer__item">
+        <span>{{ item.product.title }}</span>
+        <span>{{ item.final_line_price | money }}</span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="cart-drawer__footer">
+    <div class="cart-drawer__total">
+      <span>Total:</span>
+      <span>{{ cart.total_price | money }}</span>
+    </div>
+    <a href="/checkout" class="cart-drawer__checkout">Checkout</a>
+  </div>
+</div>
+
+<style>
+  .cart-drawer {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 380px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: -4px 0 16px rgba(0,0,0,.25);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cart-drawer__items {
+    padding: 1rem;
+    /* BUG: no scrolling; items can push footer off-screen */
+  }
+
+  .cart-drawer__footer {
+    padding: 1rem;
+    border-top: 1px solid #eee;
+  }
+
+  @media (max-width: 768px) {
+    .cart-drawer {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var drawer = document.getElementById('CartDrawer');
+    var closeBtn = document.getElementById('CartDrawerClose');
+
+    if (!drawer || !closeBtn) return;
+
+    closeBtn.addEventListener('click', function() {
+      drawer.style.display = 'none';
+    });
+  })();
+</script>
